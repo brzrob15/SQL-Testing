@@ -1,0 +1,22 @@
+SELECT 
+    -- Replace this comment with all your actual column names EXCEPT domain
+    column1,
+    column2,
+    column3,
+    -- ... all other columns except domain
+    CASE 
+        WHEN domain IS NULL OR domain = '' 
+             OR domain LIKE '%/%'
+             OR domain LIKE '% %'
+             OR domain REGEXP '[<>()!@#$%^&*,?\\\\]'
+             OR domain LIKE '%>%'                           
+             OR domain LIKE '%<%'
+             OR domain LIKE '%&%'
+             OR domain REGEXP '^[0-9]+$'                    
+             OR domain REGEXP '^[0-9-]+$'                   
+             OR domain REGEXP '^[0-9\\s-]+$'                
+             OR domain REGEXP '^[0-9()\\s.-]+$'            
+        THEN NULL
+        ELSE domain 
+    END AS domain
+FROM supplier_services_models.hubspot.new_companies_to_be_added
